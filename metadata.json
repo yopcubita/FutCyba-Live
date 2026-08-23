@@ -1,0 +1,11 @@
+{
+  "name": "FutCuba Live",
+  "description": "Fútbol en vivo, Campeonato Nacional de Cuba, ligas internacionales, casa de apuestas en CUP/USDT con Transfermóvil, consola de administración y narraciones en audio.",
+  "requestFramePermissions": [
+    "microphone",
+    "notifications"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

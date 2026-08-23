@@ -1,0 +1,181 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with favorite teams, wallet balance and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "wallet": {
+          "type": "object",
+          "properties": {
+            "cup": { "type": "number" },
+            "usdt": { "type": "number" }
+          }
+        },
+        "favoriteTeams": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "dataSaverMode": { "type": "boolean" },
+        "lastActive": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Bet": {
+      "title": "Bet",
+      "description": "User sports bet slip.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "currency": { "type": "string", "enum": ["CUP", "USDT"] },
+        "stake": { "type": "number" },
+        "totalOdds": { "type": "number" },
+        "potentialWin": { "type": "number" },
+        "selections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "matchId": { "type": "string" },
+              "matchTitle": { "type": "string" },
+              "league": { "type": "string" },
+              "market": { "type": "string" },
+              "selection": { "type": "string" },
+              "odds": { "type": "number" },
+              "status": { "type": "string", "enum": ["pending", "won", "lost", "void"] }
+            }
+          }
+        },
+        "status": { "type": "string", "enum": ["pending", "won", "lost", "paid", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "currency", "stake", "totalOdds", "potentialWin", "status"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Deposit or withdrawal request via Transfermóvil or USDT.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "type": { "type": "string", "enum": ["deposit", "withdrawal"] },
+        "paymentMethod": { "type": "string", "enum": ["transfermovil", "usdt"] },
+        "currency": { "type": "string", "enum": ["CUP", "USDT"] },
+        "amount": { "type": "number" },
+        "referenceId": { "type": "string" },
+        "senderPhone": { "type": "string" },
+        "senderCard": { "type": "string" },
+        "cryptoAddress": { "type": "string" },
+        "txHash": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "paymentMethod", "currency", "amount", "status"]
+    },
+    "AdminSettings": {
+      "title": "AdminSettings",
+      "description": "Global configuration for betting limits and payment details.",
+      "type": "object",
+      "properties": {
+        "transfermovilCard": { "type": "string" },
+        "transfermovilName": { "type": "string" },
+        "transfermovilBank": { "type": "string" },
+        "transfermovilPhone": { "type": "string" },
+        "usdtAddress": { "type": "string" },
+        "usdtNetwork": { "type": "string" },
+        "minBetCup": { "type": "number" },
+        "minBetUsdt": { "type": "number" },
+        "maxBetCup": { "type": "number" },
+        "maxBetUsdt": { "type": "number" },
+        "minDepositCup": { "type": "number" },
+        "minDepositUsdt": { "type": "number" },
+        "bettingEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "OnlinePresence": {
+      "title": "OnlinePresence",
+      "description": "Active user heartbeat for online count.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "currentView": { "type": "string" },
+        "isOnline": { "type": "boolean" }
+      },
+      "required": ["userId", "lastSeen"]
+    },
+    "MatchComment": {
+      "title": "MatchComment",
+      "description": "Live match comment in the Virtual Tribune.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "matchId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhoto": { "type": "string" },
+        "teamSupport": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "userId", "userName", "text"]
+    },
+    "Prediction": {
+      "title": "Prediction",
+      "description": "Match winner prediction by user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "matchId": { "type": "string" },
+        "userId": { "type": "string" },
+        "prediction": { "type": "string", "enum": ["home", "draw", "away"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "userId", "prediction"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile & wallet document."
+    },
+    "/bets/{betId}": {
+      "schema": "Bet",
+      "description": "Sports betting slips."
+    },
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Deposit and withdrawal requests."
+    },
+    "/settings/admin_config": {
+      "schema": "AdminSettings",
+      "description": "Admin configuration and payment coordinates."
+    },
+    "/presence/{sessionId}": {
+      "schema": "OnlinePresence",
+      "description": "Real-time active users heartbeat."
+    },
+    "/match_comments/{commentId}": {
+      "schema": "MatchComment",
+      "description": "Real-time match chat comments."
+    },
+    "/predictions/{predictionId}": {
+      "schema": "Prediction",
+      "description": "User match predictions."
+    }
+  }
+}
